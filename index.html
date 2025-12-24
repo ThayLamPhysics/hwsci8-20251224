@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Year 2026 - Thầy Lâm | Khoa Học Tự Nhiên 8</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,400&family=EB+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- MathJax Configuration -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            chtml: {
+                scale: 1
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .font-serif {
+            font-family: 'Playfair Display', 'Georgia', serif;
+        }
+
+        .font-quote {
+            font-family: 'EB Garamond', serif;
+            font-size: 1.35rem;
+            line-height: 1.8;
+        }
+
+        .text-gold { color: #d4af37; }
+        .bg-gold { background-color: #d4af37; }
+        .bg-navy-dark { background-color: #020617; }
+
+        .active-tab {
+            border-bottom: 4px solid #d4af37;
+            color: #d4af37;
+            font-weight: 700;
+        }
+
+        .active-mobile-tab {
+            background-color: #1e293b;
+            color: #d4af37;
+            font-weight: 700;
+            border-left: 4px solid #d4af37;
+        }
+
+        .pill-button {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(135deg, #b48a27, #d4af37, #f1d58c);
+            color: #1e1b4b;
+        }
+        .pill-button:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 25px -5px rgba(212, 175, 55, 0.5);
+        }
+
+        .secondary-button {
+            transition: all 0.2s ease;
+            background-color: #d4af37;
+            color: #1e1b4b;
+        }
+        .secondary-button:hover {
+            background-color: #f1d58c;
+            transform: translateY(-1px);
+        }
+
+        #landing-page.exit {
+            transition: all 800ms cubic-bezier(0.77, 0, 0.175, 1);
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Heartbeat Animation Fixes */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        .heart-pulse { 
+            animation: heartbeat 2s infinite ease-in-out; 
+            transform-origin: center;
+            transform-box: fill-box;
+        }
+
+        .heart-pulse.active {
+            animation-duration: 0.8s;
+        }
+
+        @keyframes spark {
+            0% { transform: scale(0.5); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: scale(1.8); opacity: 0; }
+        }
+        .sparkle-anim { animation: spark 1.5s infinite ease-out; }
+
+        @keyframes rotate-hand {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .clock-hand { transform-origin: center; animation: rotate-hand 12s linear infinite; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 10px; }
+
+        .content-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- SHARED SVG DEFS -->
+    <svg style="width:0; height:0; position:absolute;">
+        <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#b48a27" />
+                <stop offset="100%" style="stop-color:#fde047" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- 1. LANDING PAGE -->
+    <div id="landing-page" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-slate-950 via-slate-900 to-indigo-950 text-white p-6 text-center">
+        <div class="mb-8">
+            <svg class="w-24 h-24 text-gold mx-auto" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="2" />
+                <line x1="50" y1="50" x2="50" y2="20" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="clock-hand" />
+                <line x1="50" y1="50" x2="75" y2="50" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                <circle cx="50" cy="50" r="3" fill="currentColor" />
+            </svg>
+        </div>
+        <h1 class="text-6xl md:text-9xl font-bold mb-12 text-transparent bg-clip-text bg-gradient-to-b from-yellow-100 via-yellow-400 to-yellow-700 uppercase tracking-tighter">
+            New Year 2026
+        </h1>
+        
+        <div class="backdrop-blur-xl bg-white/5 p-8 md:p-12 rounded-[2.5rem] border border-white/10 shadow-2xl max-w-3xl">
+            <p class="text-lg md:text-xl leading-relaxed mb-10 font-light text-slate-200">
+                "Tại Châu Âu, tiếng chuông đồng hồ là khởi đầu cho những vận hội mới. Các em hãy chuẩn bị một tư duy sắc bén như những chiếc kim đồng hồ để bước vào năm 2026 rực rỡ."
+            </p>
+            <button onclick="startLearning()" class="pill-button px-12 py-5 rounded-full text-lg font-bold uppercase tracking-widest shadow-2xl">
+                Bắt đầu hành trình
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 bg-navy-dark/95 backdrop-blur-md shadow-2xl border-b border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-gold p-2 rounded-lg">
+                        <svg class="w-5 h-5 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <span class="text-xl font-serif font-bold text-gold uppercase">Thầy Lâm</span>
+                </div>
+
+                <nav class="hidden lg:flex space-x-8 h-full">
+                    <button onclick="showTab('intro')" id="tab-btn-intro" class="tab-btn px-2 flex items-center h-full active-tab text-xs uppercase tracking-widest">Giới thiệu</button>
+                    <button onclick="showTab('physics')" id="tab-btn-physics" class="tab-btn px-2 flex items-center h-full text-xs uppercase tracking-widest text-slate-400 hover:text-gold transition-colors">Vật Lý</button>
+                    <button onclick="showTab('chemistry')" id="tab-btn-chemistry" class="tab-btn px-2 flex items-center h-full text-xs uppercase tracking-widest text-slate-400 hover:text-gold transition-colors">Hóa Học</button>
+                    <button onclick="showTab('biology')" id="tab-btn-biology" class="tab-btn px-2 flex items-center h-full text-xs uppercase tracking-widest text-slate-400 hover:text-gold transition-colors">Sinh Học</button>
+                    <button onclick="showTab('exam')" id="tab-btn-exam" class="tab-btn px-2 flex items-center h-full text-xs uppercase tracking-widest text-slate-400 hover:text-gold transition-colors">Kiểm tra</button>
+                </nav>
+
+                <button id="hamburger-button" class="lg:hidden text-gold p-2">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. MOBILE MENU -->
+    <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/80 z-50 hidden transition-opacity"></div>
+    <div id="mobile-menu" class="fixed top-0 left-0 w-64 h-full bg-navy-dark z-50 transform -translate-x-full transition-transform duration-300 lg:hidden border-r border-gold/10">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-10 border-b border-gold/20 pb-4">
+                <span class="text-lg font-serif text-gold uppercase">Menu 2026</span>
+                <button id="close-menu-button" class="text-slate-400"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+            </div>
+            <div class="flex flex-col space-y-4">
+                <button onclick="showTab('intro')" id="mobile-tab-btn-intro" class="mobile-tab-btn p-4 rounded-xl text-left active-mobile-tab">Giới thiệu</button>
+                <button onclick="showTab('physics')" id="mobile-tab-btn-physics" class="mobile-tab-btn p-4 rounded-xl text-left text-slate-400">Vật Lý</button>
+                <button onclick="showTab('chemistry')" id="mobile-tab-btn-chemistry" class="mobile-tab-btn p-4 rounded-xl text-left text-slate-400">Hóa Học</button>
+                <button onclick="showTab('biology')" id="mobile-tab-btn-biology" class="mobile-tab-btn p-4 rounded-xl text-left text-slate-400">Sinh Học</button>
+                <button onclick="showTab('exam')" id="mobile-tab-btn-exam" class="mobile-tab-btn p-4 rounded-xl text-left text-slate-400">Kiểm tra</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. CONTENT -->
+    <main class="max-w-6xl mx-auto px-4 py-10">
+        
+        <!-- INTRO -->
+        <section id="content-intro" class="tab-content">
+            <div class="bg-slate-900 rounded-[2.5rem] p-8 md:p-12 border border-gold/20 relative overflow-hidden shadow-2xl">
+                <h2 class="text-4xl font-bold text-gold mb-8 text-center uppercase tracking-widest">Chào mừng các em</h2>
+                <div class="max-w-4xl mx-auto space-y-10 relative z-10">
+                    <div class="bg-indigo-950/40 p-10 rounded-3xl border-l-8 border-gold text-center text-slate-200 leading-relaxed font-quote italic shadow-inner">
+                        "Mỗi bài toán là một viên gạch, mỗi thí nghiệm là một nhịp cầu. Các em hãy cùng thầy xây dựng nên những công trình tri thức vĩ đại nhất của riêng mình."
+                    </div>
+                    <div class="text-center">
+                        <p class="text-xl font-bold text-yellow-500 uppercase tracking-widest">— Thầy Lâm —</p>
+                        <button onclick="showTab('physics')" class="pill-button mt-8 px-10 py-4 rounded-full font-bold uppercase tracking-widest">Khám phá ngay</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHYSICS -->
+        <section id="content-physics" class="tab-content hidden">
+            <div class="bg-slate-900 rounded-[2.5rem] p-8 md:p-12 border border-gold/20">
+                <h2 class="text-3xl font-bold text-gold mb-10 text-center uppercase">Vật Lý: Áp suất & Cơ học</h2>
+                
+                <div class="grid lg:grid-cols-3 gap-10">
+                    <div class="lg:col-span-2 space-y-6">
+                        <div class="content-card">
+                            <h3 class="text-xl font-bold text-gold mb-4">1. Áp suất ($p$)</h3>
+                            <p class="mb-4">Áp suất được định nghĩa là độ lớn của áp lực trên một đơn vị diện tích bị ép.</p>
+                            <div class="bg-navy-dark p-6 rounded-xl text-center text-3xl border border-gold/40 text-gold mb-4">
+                                $$p = \frac{F}{S}$$
+                            </div>
+                            <ul class="list-disc ml-5 space-y-2 text-slate-300">
+                                <li>$p$: Áp suất ($N/m^2$ hoặc $Pa$).</li>
+                                <li>$F$: Áp lực ($N$).</li>
+                                <li>$S$: Diện tích bị ép ($m^2$).</li>
+                            </ul>
+                            <div class="mt-4 p-4 bg-yellow-500/10 rounded-lg italic text-sm border-l-2 border-gold">
+                                "Giống như cách các em đi trên tuyết, ván trượt bản rộng (tăng $S$) giúp giảm áp suất ($p$) để em không bị lún sâu vào mặt tuyết mềm mại."
+                            </div>
+                        </div>
+
+                        <div class="content-card">
+                            <h3 class="text-xl font-bold text-gold mb-4">2. Moment lực ($M$)</h3>
+                            <p class="mb-4">Đặc trưng cho tác dụng làm quay của lực quanh một trục.</p>
+                            <div class="bg-navy-dark p-6 rounded-xl text-center text-3xl border border-gold/40 text-gold mb-4">
+                                $$M = F \cdot d$$
+                            </div>
+                            <p class="text-slate-300">Trong đó $d$ là cánh tay đòn (khoảng cách từ trục quay đến giá của lực).</p>
+                        </div>
+                        
+                        <div class="content-card bg-gold/5">
+                            <h3 class="text-lg font-bold text-gold mb-3">🖊️ Bài tập vận dụng</h3>
+                            <p class="text-sm">Một xe tải có khối lượng 8 tấn, diện tích tiếp xúc của các bánh xe với mặt đường là $0,4 m^2$. Tính áp suất của xe lên mặt đường.</p>
+                            <p class="mt-2 text-xs text-slate-400 italic font-quote">Hướng dẫn: Đổi khối lượng ra trọng lượng ($P = 10 \cdot m$), sau đó áp dụng công thức áp suất.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="bg-navy-dark rounded-[2rem] p-6 flex flex-col items-center border border-gold/10">
+                            <span class="text-[10px] font-bold text-gold mb-4 uppercase">Mô phỏng áp suất tương tác</span>
+                            <svg width="200" height="150" viewBox="0 0 200 150">
+                                <rect x="10" y="130" width="180" height="4" fill="#334155" />
+                                <rect id="physics-block" x="75" y="40" width="50" height="90" fill="url(#goldGrad)" rx="2" />
+                                <text x="100" y="85" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="900">FORCE</text>
+                            </svg>
+                            <div class="w-full px-2 mt-4">
+                                <label class="text-[10px] text-gold uppercase tracking-widest font-bold">Điều chỉnh Diện tích ($S$):</label>
+                                <input type="range" id="slider-area" min="20" max="140" value="50" class="w-full mt-2 accent-gold h-1.5 rounded-lg appearance-none cursor-pointer bg-slate-700">
+                            </div>
+                            <span id="pressure-val" class="mt-6 text-sm font-bold text-gold uppercase tracking-widest">Áp suất: Cao</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHEMISTRY -->
+        <section id="content-chemistry" class="tab-content hidden">
+            <div class="bg-slate-900 rounded-[2.5rem] p-8 md:p-12 border border-gold/20">
+                <h2 class="text-3xl font-bold text-gold mb-10 text-center uppercase">Hóa Học: Phản ứng tinh hoa</h2>
+                
+                <div class="grid lg:grid-cols-3 gap-10">
+                    <div class="lg:col-span-2 space-y-6">
+                        <div class="content-card">
+                            <h3 class="text-xl font-bold text-gold mb-4 italic">1. Công thức mol nền tảng</h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-navy-dark p-6 rounded-xl text-center border border-gold/20">
+                                    <p class="text-xs text-slate-400 mb-2 uppercase">Theo khối lượng</p>
+                                    <div class="text-2xl text-gold font-bold">$$n = \frac{m}{M}$$</div>
+                                </div>
+                                <div class="bg-navy-dark p-6 rounded-xl text-center border border-gold/20">
+                                    <p class="text-xs text-slate-400 mb-2 uppercase">Theo thể tích (đkc)</p>
+                                    <div class="text-2xl text-gold font-bold">$$n = \frac{V}{24,79}$$</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-card">
+                            <h3 class="text-xl font-bold text-gold mb-4">2. Tính theo phương trình hóa học</h3>
+                            <p class="text-slate-300 mb-4">Các bước thực hiện bài toán:</p>
+                            <ol class="list-decimal ml-5 space-y-2 text-sm text-slate-300">
+                                <li>Tính số mol chất đề bài cho.</li>
+                                <li>Lập phương trình hóa học và cân bằng (Rất quan trọng!).</li>
+                                <li>Dựa vào tỉ lệ phương trình để tìm số mol chất cần tính.</li>
+                                <li>Chuyển số mol về khối lượng ($m$) hoặc thể tích ($V$) yêu cầu.</li>
+                            </ol>
+                            <div class="mt-6 p-4 bg-indigo-950/50 rounded-lg border-l-2 border-gold italic font-quote">
+                                "Cuộc đời cũng giống như một phương trình hóa học, các em ạ. Nếu ta cân bằng được sự cố gắng và đam mê, kết quả nhận lại sẽ luôn rực rỡ như những vầng hào quang."
+                            </div>
+                        </div>
+
+                        <div class="content-card bg-gold/5">
+                            <h3 class="text-lg font-bold text-gold mb-3">🧪 Thử thách khai bút</h3>
+                            <p class="text-sm">Đốt cháy hoàn toàn 2,4g Magnesium (Mg) trong không khí thu được Magnesium oxide ($MgO$). Tính khối lượng $MgO$ thu được. (Cho Mg=24, O=16)</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="bg-navy-dark rounded-[2rem] p-8 flex flex-col items-center border border-gold/10 relative overflow-hidden shadow-2xl">
+                            <span class="text-[10px] font-bold text-gold mb-6 uppercase">Hệ thống phản ứng</span>
+                            <svg width="200" height="120" viewBox="0 0 200 120">
+                                <path d="M70,10 L70,100 Q70,110 80,110 L120,110 Q130,110 130,100 L130,10" fill="none" stroke="#64748b" stroke-width="2" />
+                                <circle id="chem-ball-1" class="sparkle-anim" cx="100" cy="70" r="15" fill="url(#goldGrad)" />
+                                <text x="100" y="75" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="bold">REACT</text>
+                            </svg>
+                            <button onclick="triggerReaction()" class="mt-8 secondary-button px-10 py-3 rounded-full text-xs font-bold uppercase tracking-widest shadow-lg">Kích hoạt Phản ứng</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BIOLOGY -->
+        <section id="content-biology" class="tab-content hidden">
+            <div class="bg-slate-900 rounded-[2.5rem] p-8 md:p-12 border border-gold/20">
+                <h2 class="text-3xl font-bold text-gold mb-10 text-center uppercase">Sinh Học: Hệ cơ quan & Sự sống</h2>
+                
+                <div class="grid lg:grid-cols-3 gap-10">
+                    <div class="lg:col-span-2 space-y-6">
+                        <div class="content-card">
+                            <h3 class="text-xl font-bold text-gold mb-4">1. Hệ Tiêu Hóa</h3>
+                            <p class="text-slate-300 text-sm mb-4">Cung cấp chất dinh dưỡng và năng lượng cho cơ thể thông qua các giai đoạn: Ăn, tiêu hóa thức ăn, hấp thụ chất dinh dưỡng và thải bã.</p>
+                            <div class="grid md:grid-cols-2 gap-4 text-xs">
+                                <div class="p-3 bg-white/5 rounded-lg border border-gold/10">
+                                    <span class="text-gold font-bold">Tiêu hóa lý học:</span> Nghiền nén, nhào trộn bởi răng và dạ dày.
+                                </div>
+                                <div class="p-3 bg-white/5 rounded-lg border border-gold/10">
+                                    <span class="text-gold font-bold">Tiêu hóa hóa học:</span> Nhờ các enzyme biến đổi chất phức tạp thành chất đơn giản.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="content-card">
+                            <h3 class="text-xl font-bold text-gold mb-4">2. Hệ Tuần Hoàn</h3>
+                            <p class="text-slate-300 text-sm">Vận chuyển $O_2$ và chất dinh dưỡng đến tế bào, mang $CO_2$ và chất thải đi bài tiết.</p>
+                            <p class="mt-4 font-bold text-gold uppercase text-xs tracking-widest">Cấu tạo:</p>
+                            <ul class="text-xs text-slate-400 mt-2 space-y-1">
+                                <li>- Tim: Co bóp để đẩy máu.</li>
+                                <li>- Hệ mạch: Động mạch, tĩnh mạch và mao mạch.</li>
+                            </ul>
+                        </div>
+
+                        <div class="content-card">
+                            <h3 class="text-xl font-bold text-gold mb-4">3. Hệ Hô Hấp</h3>
+                            <p class="text-slate-300 text-sm">Thực hiện trao đổi khí giữa cơ thể và môi trường ngoài. Mọi hoạt động của chúng ta đều cần hơi thở nhịp nhàng.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="bg-navy-dark rounded-[2.5rem] p-10 flex flex-col items-center border border-gold/20 shadow-[0_0_50px_rgba(212,175,55,0.05)]">
+                            <span class="text-[10px] font-bold text-gold mb-8 uppercase tracking-widest">Nhịp đập sự sống 2026</span>
+                            <svg width="180" height="140" viewBox="0 0 100 100">
+                                <!-- The Heart Path -->
+                                <path id="biology-heart" class="heart-pulse" d="M50,35 C55,20 80,20 80,45 C80,65 50,90 50,90 C50,90 20,65 20,45 C20,20 45,20 50,35" fill="url(#goldGrad)" filter="drop-shadow(0 0 10px rgba(212,175,55,0.3))" />
+                            </svg>
+                            <button id="toggle-heart" class="mt-8 secondary-button px-10 py-3 rounded-full text-xs font-bold uppercase tracking-widest shadow-lg">Kích hoạt nhịp đập</button>
+                            <p id="heart-status" class="text-gold font-bold mt-6 italic font-serif text-lg">"Sức khỏe là báu vật"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXAM -->
+        <section id="content-exam" class="tab-content hidden">
+            <div class="bg-slate-900 rounded-[3rem] p-4 h-[85vh] min-h-[600px] flex flex-col border-2 border-gold/30">
+                <div class="flex justify-between items-center mb-4 px-6 pt-2">
+                    <h2 class="text-2xl font-bold text-gold tracking-tighter uppercase">Kỳ thi thử đếm ngược</h2>
+                    <span class="text-[10px] text-slate-400 italic">Phiên bản 2.0 - 2026</span>
+                </div>
+                <iframe src="test.html" class="w-full h-full rounded-2xl bg-white/5" frameborder="0"></iframe>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        function startLearning() {
+            document.getElementById('landing-page').classList.add('exit');
+            setTimeout(() => document.getElementById('landing-page').style.display = 'none', 800);
+        }
+
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn, .mobile-tab-btn').forEach(b => {
+                b.classList.remove('active-tab', 'active-mobile-tab');
+                b.classList.add('text-slate-400');
+            });
+
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+            const dBtn = document.getElementById(`tab-btn-${tabId}`);
+            if (dBtn) { dBtn.classList.add('active-tab'); dBtn.classList.remove('text-slate-400'); }
+            const mBtn = document.getElementById(`mobile-tab-btn-${tabId}`);
+            if (mBtn) { mBtn.classList.add('active-mobile-tab'); mBtn.classList.remove('text-slate-400'); }
+            
+            closeMenu();
+            if (window.MathJax) MathJax.typeset();
+        }
+
+        const hamb = document.getElementById('hamburger-button');
+        const close = document.getElementById('close-menu-button');
+        const menu = document.getElementById('mobile-menu');
+        const over = document.getElementById('mobile-menu-overlay');
+
+        hamb.onclick = () => { menu.classList.remove('-translate-x-full'); over.classList.remove('hidden'); };
+        close.onclick = over.onclick = closeMenu;
+        function closeMenu() { menu.classList.add('-translate-x-full'); over.classList.add('hidden'); }
+
+        const slider = document.getElementById('slider-area');
+        const block = document.getElementById('physics-block');
+        const pVal = document.getElementById('pressure-val');
+
+        if(slider) {
+            slider.oninput = (e) => {
+                const val = parseInt(e.target.value);
+                block.setAttribute('width', val);
+                block.setAttribute('x', 100 - (val / 2));
+                pVal.textContent = val < 50 ? "Áp suất: Cao" : (val < 100 ? "Áp suất: Trung bình" : "Áp suất: Thấp");
+                pVal.style.color = val < 50 ? "#ef4444" : (val < 100 ? "#d4af37" : "#22c55e");
+            };
+        }
+
+        function triggerReaction() {
+            const b = document.getElementById('chem-ball-1');
+            if (b) {
+                b.classList.remove('sparkle-anim');
+                void b.offsetWidth;
+                b.classList.add('sparkle-anim');
+            }
+        }
+
+        // Biology Simulation Toggle
+        const heart = document.getElementById('biology-heart');
+        const toggleBtn = document.getElementById('toggle-heart');
+        const status = document.getElementById('heart-status');
+
+        if(toggleBtn && heart) {
+            toggleBtn.onclick = () => {
+                const isActive = heart.classList.toggle('active');
+                toggleBtn.textContent = isActive ? "Giảm nhịp tim" : "Kích hoạt nhịp đập";
+                status.textContent = isActive ? "Cơ thể đang vận động mạnh" : "Sức khỏe là báu vật";
+                status.style.color = isActive ? "#fde047" : "#d4af37";
+            };
+        }
+    </script>
+</body>
+</html>
